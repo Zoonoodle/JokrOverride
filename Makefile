@@ -16,6 +16,12 @@ WARNFLAGS+=
 EXTRA_CFLAGS=
 EXTRA_CXXFLAGS=
 
+# Compile up to 8 files at once (pros make does not pass -j itself). Skipped
+# for "clean" and "all", because "all" is clean-then-build and must run in order.
+ifeq ($(filter clean all,$(MAKECMDGOALS)),)
+MAKEFLAGS += -j8
+endif
+
 # Set to 1 to enable hot/cold linking
 USE_PACKAGE:=1
 
